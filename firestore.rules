@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved';
+    }
+
+    function isApprovedUser(uid) {
+      return isSignedIn() &&
+        request.auth.uid == uid &&
+        exists(/databases/$(database)/documents/users/$(uid)) &&
+        get(/databases/$(database)/documents/users/$(uid)).data.status == 'approved';
+    }
+
+    // Kullanıcı profilleri (onay durumu ve rol bilgisi)
+    // NOT: Şifreler kesinlikle Firestore'da tutulmaz; Firebase Auth tarafından güvenli şekilde hashlenir.
+    match /users/{uid} {
+      // Kullanıcı kendi kaydını, admin ise tüm kullanıcıları okuyabilir
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Kayıt olurken herkes yalnızca kendi UID'si ile 'pending' + 'user' kaydı açabilir.
+      // (İlk admin hesabı için Firebase Console'dan veya aşağıdaki e-posta eşleşmesiyle 'admin' atanır)
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.email == request.auth.token.email.lower()
+        && (
+          (request.resource.data.role == 'user' && request.resource.data.status == 'pending')
+          || (request.auth.token.email.lower() == 'lokmanigeoz@gmail.com' && request.resource.data.role == 'admin' && request.resource.data.status == 'approved')
+        );
+
+      // Sadece admin kullanıcıları onaylayabilir, reddedebilir veya silebilir
+      allow update, delete: if isAdmin();
+    }
+
+    // Kullanıcıların uygulama içi verileri (namaz/okuma/favori/ayar kayıtları)
+    match /userData/{uid} {
+      allow read, write: if isApprovedUser(uid);
+    }
+  }
+}
