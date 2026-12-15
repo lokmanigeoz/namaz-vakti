@@ -3946,6 +3946,8 @@ button {
 #ir15Mini button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;border-radius:25px;border:0;padding:0 13px;line-height:1.2;background:transparent;color:white;font-size:13px;font-weight:750;white-space:nowrap}
 #ir15Mini button[hidden]{display:none!important}
 #ir15Mini #ir15MiniStop{padding:0;width:44px;color:#f6e1af;border-left:1px solid #507064;border-radius:0 25px 25px 0}
+#ir15Mini #ir15MiniRepeat{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-left:1px solid #507064;font-size:12px;font-weight:800;color:#f3e0a8;white-space:nowrap}
+#ir15Mini #ir15MiniRepeat[hidden]{display:none!important}
 #ir15Mini svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
 #ir15Mini button:focus-visible,#ir13Float:focus-visible{outline:3px solid #e5bd69;outline-offset:2px}
 #appShell.ir15-mini-visible{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
@@ -4316,7 +4318,7 @@ body{background:var(--ui-bg)!important}#appShell{background:var(--ui-bg)!importa
 <span class="text-2xl">✨</span>
 <div>
 <h3 class="text-xs font-black uppercase tracking-wider text-slate-950">Günlük Zikir Programı</h3>
-<p class="text-[11px] font-bold text-slate-900 mt-0.5" id="dashboardVirdProgressText">0 / 10 Madde Tamamlandı</p>
+<p class="text-[11px] font-bold text-slate-900 mt-0.5" id="dashboardVirdProgressText">0 madde okundu</p>
 </div>
 </div>
 <span class="text-xs font-extrabold bg-slate-950 text-amber-300 px-2.5 py-1.5 rounded-xl shadow">Aç →</span>
@@ -4340,7 +4342,7 @@ body{background:var(--ui-bg)!important}#appShell{background:var(--ui-bg)!importa
 <main aria-labelledby="gunlukOkumaBaslik" class="flex-1 overflow-y-auto p-4 space-y-4 hidden bg-gradient-to-b from-amber-50/50 to-emerald-50/50" id="gunlukOkumaView">
 <section class="space-y-2 rounded-2xl bg-emerald-900 p-4 text-white">
 <h2 class="text-xl font-extrabold" id="gunlukOkumaBaslik">Zikir</h2>
-<div class="flex items-center justify-between gap-2"><span class="text-sm font-bold" id="virdProgressPercentText">0/10 madde okundu</span><button class="mobile-reset" onclick="resetVirdProgress()">Sıfırla</button></div><div class="h-2 rounded-full bg-white/20 overflow-hidden"><div class="h-full bg-amber-300" id="virdProgressBar" style="width:0%"></div></div>
+<div class="flex items-center justify-between gap-2"><span class="text-sm font-bold" id="virdProgressPercentText">0 madde okundu</span><button class="mobile-reset" onclick="resetVirdProgress()">Sıfırla</button></div><div class="h-2 rounded-full bg-white/20 overflow-hidden"><div class="h-full bg-amber-300" id="virdProgressBar" style="width:0%"></div></div>
 <p class="min-h-5 text-sm font-semibold text-amber-200" id="gunlukOkumaStatus" role="status">Dinlemeye hazır.</p>
 </section>
 <details class="elite-settings" id="eliteGoals"><summary>Kişisel zikir hedeflerim</summary><div id="eliteGoalContent"></div></details><div class="space-y-3" id="gunlukOkumaList"></div>
@@ -4566,9 +4568,12 @@ const irProfileStorage=IRProfiles.storage;
         // VİRD LİSTESİ VERİLERİ (1. MADDE 700 KEZ)
         // ═══════════════════════════════════════════════════
         const GUNLUK_VIRD_LISTESI = [
+            { id: 11, hedefSayi: 33, zikir: "Sübhânallah", okunus: "Sübhânallah", anlam: "Allah'ı her türlü eksiklikten tenzih ederim.", aciklama: "33 Kere SÜBHÂNALLAH" },
+            { id: 12, hedefSayi: 33, zikir: "Elhamdülillâh", okunus: "Elhamdülillâh", anlam: "Hamd Allah'adır.", aciklama: "33 Kere ELHAMDÜLİLLÂH" },
+            { id: 3, hedefSayi: 33, zikir: "Allâhü Ekber", okunus: "Allâhü Ekber", anlam: "Allah en büyüktür.", aciklama: "33 Kere ALLAHU EKBER" },
+            { id: 13, hedefSayi: 33, zikir: "Kelime-i Şehadet", okunus: "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh", anlam: "Şahitlik ederim ki Allah'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed O'nun kulu ve peygamberidir.", aciklama: "33 Kere KELİME-İ ŞEHADET" },
             { id: 1, hedefSayi: 700, zikir: "Lâ ilâhe illallâh", okunus: "Lâ ilâhe illallâh", anlam: "Allah'tan başka hiçbir ilah yoktur.", aciklama: "700 Kere LA İLAHE İLLALLAH" },
             { id: 2, hedefSayi: 700, zikir: "Estağfirullâhel-Azîm", okunus: "Estağfirullâhel-Azîm", anlam: "Yüce Allah'tan bağışlanma dilerim.", aciklama: "700 Kere ESTAĞFİRULLAH EL AZİM" },
-            { id: 3, hedefSayi: 100, zikir: "Allâhü Ekber", okunus: "Allâhü Ekber", anlam: "Allah en büyüktür.", aciklama: "100 Kere ALLAHU EKBER" },
             { id: 4, hedefSayi: 100, zikir: "Ve kul Rabbi eûzü bike min hemezâtiş-şeyâtîn ve eûzü bike Rabbi en yahdurûn", okunus: "Ve kul Rabbi eûzü bike min hemezâtiş-şeyâtîn ve eûzü bike Rabbi en yahdurûn", anlam: "De ki: 'Rabbim! Şeytanların vesveselerinden sana sığınırım. Rabbim! Yanımda bulunmalarından da sana sığınırım.' (Mü'minûn, 97-98)", aciklama: "100 Kere VE KUL RABBİ EUZÜ BİKE MİN HEMEZATİŞ'ŞEYATİN VE EUZÜ BİKE RABBİ EN YAHDURÛN" },
             { id: 5, hedefSayi: 100, zikir: "Hasbünallâhü ve ni'mel vekîl ve ni'mel mevlâ ve ni'men nasîr", okunus: "Hasbünallâhü ve ni'mel vekîl ve ni'mel mevlâ ve ni'men nasîr", anlam: "Allah bize yeter, O ne güzel vekildir. O ne güzel dost ve ne güzel yardımcıdır.", aciklama: "100 Kere HASBUNALLAHÜ VE NİMEL VEKİL VE NİMEL MEVLÂ VE NİMEN NASİR" },
             { id: 6, hedefSayi: 100, zikir: "İyyâke na'büdü ve iyyâke nesta'în, Yâ Kâdir", okunus: "İyyâke na'büdü ve iyyâke nesta'în, Yâ Kâdir", anlam: "Ancak sana kulluk eder, ancak senden yardım dileriz. Ey her şeye gücü yeten Kâdir olan Allah'ım!", aciklama: "100 Kere İYYAKE NA'BUDÛ VE İYYAKE NESTAÎN, YA KADİR" },
@@ -4697,7 +4702,10 @@ const irProfileStorage=IRProfiles.storage;
             3: { urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1G_ALLAH_AKBAR.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
             5: { urls: ['https://everyayah.com/data/Alafasy_128kbps/003173.mp3', 'https://everyayah.com/data/Alafasy_128kbps/008040.mp3'], kaynak: 'Mishary Alafasy • İlgili Kur’an ayetleri', tam: false, not: 'Bu kayıtta 3:173 ve 8:40 ayetlerinin tamamı okunur; ekrandaki zikirle bire bir aynı kayıt değildir.' },
             6: { urls: ['https://everyayah.com/data/Alafasy_128kbps/001005.mp3'], kaynak: 'Mishary Alafasy • Fâtiha 5. ayet', tam: false, not: '“İyyâke na‘büdü ve iyyâke nesta‘în” okunur; “Yâ Kâdir” bu kayıtta bulunmaz.' },
-            10:{ urls: ['https://www.hisnmuslim.com/audio/ar/53.mp3'], kaynak: 'Hisnul Muslim • Gerçek salavat kaydı', tam: false, not: 'Kaydedilen salavat, ekrandaki kısa salavattan daha uzun ve farklı lafızlıdır.' }
+            10:{ urls: ['https://www.hisnmuslim.com/audio/ar/53.mp3'], kaynak: 'Hisnul Muslim • Gerçek salavat kaydı', tam: false, not: 'Kaydedilen salavat, ekrandaki kısa salavattan daha uzun ve farklı lafızlıdır.' },
+            11:{ urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1D_SUBHAN_ALLAH.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
+            12:{ urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1E_ALHAMDULILAH.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
+            13:{ urls: ['https://islampamphlets.albyan.org/wp-content/uploads/2026/06/shahada.mp3'], kaynak: 'Islamic Pamphlets • Kelime-i Şehadet kaydı', tam: true }
         };
         // Namazda okunan dua ve tesbihatlar için doğrudan gerçek insan sesi kayıtları.
         // Kaynak: IslamCan "What to recite while praying"; sesler sunucuya bağlıdır.
@@ -4724,7 +4732,8 @@ const irProfileStorage=IRProfiles.storage;
             subhanallah: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1D_SUBHAN_ALLAH.mp3',
             elhamdulillah: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1E_ALHAMDULILAH.mp3',
             allahuekber: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1G_ALLAH_AKBAR.mp3',
-            lailah: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1la_illaha_illallah.mp3'
+            lailah: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1F_LA_ILLAH_ILA_ALLAH.mp3',
+            sehadet: 'https://islampamphlets.albyan.org/wp-content/uploads/2026/06/shahada.mp3'
         };
         const zikirTekrarSecimleri = {}; // Otomatik çalma varsayılanı: bir kere.
         const VIRD_AUDIO_CDN = "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy";
@@ -4957,13 +4966,17 @@ const irProfileStorage=IRProfiles.storage;
             const oturum = oynatma;
             if (!oturum) return;
             const madde = oturum.liste[oturum.index];
-            const sira = oturum.liste.length > 1 ? `${oturum.index + 1}/${oturum.liste.length}` : '';
+            const tekrarToplam = oturum.liste.length;
+            const sira = tekrarToplam > 1
+                ? `Tekrar ${oturum.index + 1}/${tekrarToplam}`
+                : (oturum.istek.tur === 'zikir' ? 'Tekrar 1/1' : '');
             const secim = oturum.paused ? 'Duraklatıldı' : oturum.kaynak || madde.kaynak || 'Kayıtlı ses';
             const detail = [sira, secim].filter(Boolean).join(' · ');
             updateAudioStudioUI(true, madde.title, detail);
             document.getElementById('globalAudioIcon').textContent = oturum.paused ? '▶' : 'Ⅱ';
             document.getElementById('globalAudioBtn').setAttribute('aria-label', oturum.paused ? 'Devam et' : 'Duraklat');
-            document.getElementById('gunlukOkumaStatus').textContent = `${madde.title} · ${detail}`;
+            const status = document.getElementById('gunlukOkumaStatus');
+            if (status) status.textContent = `${madde.title} · ${detail}`;
             if (oturum.istek.tur === 'zikir') {
                 const kart = 'gunluk-okuma-kart-';
                 highlightSpeakingCard(kart + oturum.istek.id);
@@ -4971,6 +4984,7 @@ const irProfileStorage=IRProfiles.storage;
             guncelleDevamDugmesi();
             if (oturum.istek.tur === 'esma') updateNamesPlayback();
             if (oturum.istek.tur === 'namaz') updateNamazAudioDisplay();
+            try { irZikirTekrarUI(); } catch (_) {}
         }
 
         function stopSpeechStage1(mesaj = 'Dinleme durduruldu') {
@@ -5126,14 +5140,25 @@ const irProfileStorage=IRProfiles.storage;
 
         function speakVirdItem(id, once = null, vakit = '') {
             const tekrar = once ?? zikirTekrarSecimleri[id] ?? 1;
-            return oynatmaBaslat({tur:'zikir', id, vakit, tekrar});
+            return oynatmaBaslat({tur:'zikir', id, vakit, tekrar, sayimBagla: true});
+        }
+
+        function setZikirTekrar(id, value) {
+            const n = Math.max(1, Math.floor(Number(value) || 1));
+            zikirTekrarSecimleri[id] = n;
+            const sel = document.getElementById(`gunluk-okuma-tekrar-${id}`);
+            if (sel && String(sel.value) !== String(n)) sel.value = String(n);
+            const label = document.getElementById(`gunluk-okuma-tekrar-label-${id}`);
+            if (label) label.textContent = `${n}× dinlenecek`;
+            try { irZikirTekrarUI(); } catch (_) {}
         }
 
         function startGunlukOkuma(id, vakit = '') {
             if(oynatma?.istek?.tur==='zikir'&&oynatma.istek.id===id&&oynatma.istek.vakit===vakit)return toggleGlobalAudioPlay();
-            const requested = Number(document.getElementById(`gunluk-okuma-tekrar-${id}`)?.value) || 1;
+            const requested = Number(document.getElementById(`gunluk-okuma-tekrar-${id}`)?.value) || zikirTekrarSecimleri[id] || 1;
+            zikirTekrarSecimleri[id] = requested;
             const goal=getGunlukOkuma(id).hedefSayi; const remaining=Math.max(0,goal-(gunlukDinleme[id]||0));
-            const tekrar=id===8||KAYITLI_ZIKIRLER[id]?.tam===false?1:Math.min(requested,remaining);
+            const tekrar=id===8||KAYITLI_ZIKIRLER[id]?.tam===false?1:Math.min(requested,remaining||requested);
             return oynatmaBaslat({tur:'zikir', id, vakit, tekrar:tekrar||1});
         }
 
@@ -5229,11 +5254,20 @@ const irProfileStorage=IRProfiles.storage;
 
         function dinlemeEkle(id, vakit) {
             zikirGunuKontrolEt();
+            const sayimBagla = !!oynatma?.istek?.sayimBagla;
             if (id === 8 && ZIKIR_VAKITLERI.includes(vakit)) {
                 vakitDinleme[vakit] = true;
                 gunlukDinleme[8] = ZIKIR_VAKITLERI.filter(key => vakitDinleme[key]).length;
+                // Dinleme ile okuma sayacı bağlı: dinlenen vakit okundu sayılır.
+                if (!sayimBagla) {
+                    vakitOkuma[vakit] = true;
+                    gunlukVirdDurumu[8] = ZIKIR_VAKITLERI.filter(key => vakitOkuma[key]).length;
+                }
             } else if (id !== 8) {
-                const hedef=GUNLUK_VIRD_LISTESI.find(x=>x.id===id)?.hedefSayi||1; gunlukDinleme[id]=Math.min(hedef,(gunlukDinleme[id]||0)+1);
+                const hedef=GUNLUK_VIRD_LISTESI.find(x=>x.id===id)?.hedefSayi||1;
+                gunlukDinleme[id]=Math.min(hedef,(gunlukDinleme[id]||0)+1);
+                // Dinlenen her tekrar, okuma sayacına da işlenir (manuel ses onayı hariç).
+                if (!sayimBagla) gunlukVirdDurumu[id]=Math.min(hedef,(gunlukVirdDurumu[id]||0)+1);
             }
             kaydetGunlukZikir();
         }
@@ -5276,18 +5310,20 @@ const irProfileStorage=IRProfiles.storage;
                     }
                     continue;
                 }
+                const dinleme = gunlukDinleme[id] || 0;
                 block.querySelector('[data-okuma]').textContent = `Okuma ${okuma}/${hedef}`;
-                block.querySelector('[data-dinleme]').textContent = `Dinleme ${gunlukDinleme[id] || 0}/${hedef}`;
+                block.querySelector('[data-dinleme]').textContent = `Dinleme ${dinleme}/${hedef}${dinleme ? ' · sayaca işlendi' : ''}`;
                 const dugme = block.querySelector('[data-tamamla]');
                 dugme.textContent = okuma >= hedef ? '✓ Tamam · Geri al' : 'Tamamla';
                 dugme.setAttribute('aria-pressed', String(okuma >= hedef));
             }
+            const toplam = GUNLUK_VIRD_LISTESI.length || 1;
             const bar = document.getElementById('virdProgressBar');
             const progress = document.getElementById('virdProgressPercentText');
             const dashboard = document.getElementById('dashboardVirdProgressText');
-            if (bar) bar.style.width = `${tamam * 10}%`;
-            if (progress) progress.textContent = `${tamam}/10 madde okundu`;
-            if (dashboard) dashboard.textContent = `${tamam}/10 madde okundu`;
+            if (bar) bar.style.width = `${(tamam / toplam) * 100}%`;
+            if (progress) progress.textContent = `${tamam}/${toplam} madde okundu`;
+            if (dashboard) dashboard.textContent = `${tamam}/${toplam} madde okundu`;
         }
 
         function toggleVirdComplete(id) {
@@ -5320,9 +5356,9 @@ const irProfileStorage=IRProfiles.storage;
 
         function speakCurrentZikir() {
             let anahtar = 'subhanallah', baslik = 'Sübhânallah';
-            if (zikirSayaci >= 33 && zikirSayaci < 66) { anahtar='elhamdulillah'; baslik='Elhamdülillah'; }
+            if (zikirSayaci >= 33 && zikirSayaci < 66) { anahtar='elhamdulillah'; baslik='Elhamdülillâh'; }
             else if (zikirSayaci >= 66 && zikirSayaci < 99) { anahtar='allahuekber'; baslik='Allâhü Ekber'; }
-            else if (zikirSayaci >= 99) { anahtar='lailah'; baslik='Lâ ilâhe illallâhü vahdehû lâ şerîke leh'; }
+            else if (zikirSayaci >= 99) { anahtar='sehadet'; baslik='Kelime-i Şehadet'; }
             return oynatmaBaslat({tur:'tesbih', id:anahtar, title:baslik});
         }
 
@@ -6086,11 +6122,14 @@ const irProfileStorage=IRProfiles.storage;
         }
 
         const GUNLUK_OKUMA_METINLERI = {"4":[{"id":2770,"key":"23:97","number":"٩٧","text":"وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَـٰطِينِ"},{"id":2771,"key":"23:98","number":"٩٨","text":"وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ"}],"7":[{"id":4980,"key":"56:1","number":"١","text":"إِذَا وَقَعَتِ ٱلْوَاقِعَةُ"},{"id":4981,"key":"56:2","number":"٢","text":"لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ"},{"id":4982,"key":"56:3","number":"٣","text":"خَافِضَةٌ رَّافِعَةٌ"},{"id":4983,"key":"56:4","number":"٤","text":"إِذَا رُجَّتِ ٱلْأَرْضُ رَجًّا"},{"id":4984,"key":"56:5","number":"٥","text":"وَبُسَّتِ ٱلْجِبَالُ بَسًّا"},{"id":4985,"key":"56:6","number":"٦","text":"فَكَانَتْ هَبَآءً مُّنۢبَثًّا"},{"id":4986,"key":"56:7","number":"٧","text":"وَكُنتُمْ أَزْوَٰجًا ثَلَـٰثَةً"},{"id":4987,"key":"56:8","number":"٨","text":"فَأَصْحَـٰبُ ٱلْمَيْمَنَةِ مَآ أَصْحَـٰبُ ٱلْمَيْمَنَةِ"},{"id":4988,"key":"56:9","number":"٩","text":"وَأَصْحَـٰبُ ٱلْمَشْـَٔمَةِ مَآ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ"},{"id":4989,"key":"56:10","number":"١٠","text":"وَٱلسَّـٰبِقُونَ ٱلسَّـٰبِقُونَ"},{"id":4990,"key":"56:11","number":"١١","text":"أُو۟لَـٰٓئِكَ ٱلْمُقَرَّبُونَ"},{"id":4991,"key":"56:12","number":"١٢","text":"فِى جَنَّـٰتِ ٱلنَّعِيمِ"},{"id":4992,"key":"56:13","number":"١٣","text":"ثُلَّةٌ مِّنَ ٱلْأَوَّلِينَ"},{"id":4993,"key":"56:14","number":"١٤","text":"وَقَلِيلٌ مِّنَ ٱلْـَٔاخِرِينَ"},{"id":4994,"key":"56:15","number":"١٥","text":"عَلَىٰ سُرُرٍ مَّوْضُونَةٍ"},{"id":4995,"key":"56:16","number":"١٦","text":"مُّتَّكِـِٔينَ عَلَيْهَا مُتَقَـٰبِلِينَ"},{"id":4996,"key":"56:17","number":"١٧","text":"يَطُوفُ عَلَيْهِمْ وِلْدَٰنٌ مُّخَلَّدُونَ"},{"id":4997,"key":"56:18","number":"١٨","text":"بِأَكْوَابٍ وَأَبَارِيقَ وَكَأْسٍ مِّن مَّعِينٍ"},{"id":4998,"key":"56:19","number":"١٩","text":"لَّا يُصَدَّعُونَ عَنْهَا وَلَا يُنزِفُونَ"},{"id":4999,"key":"56:20","number":"٢٠","text":"وَفَـٰكِهَةٍ مِّمَّا يَتَخَيَّرُونَ"},{"id":5000,"key":"56:21","number":"٢١","text":"وَلَحْمِ طَيْرٍ مِّمَّا يَشْتَهُونَ"},{"id":5001,"key":"56:22","number":"٢٢","text":"وَحُورٌ عِينٌ"},{"id":5002,"key":"56:23","number":"٢٣","text":"كَأَمْثَـٰلِ ٱللُّؤْلُؤِ ٱلْمَكْنُونِ"},{"id":5003,"key":"56:24","number":"٢٤","text":"جَزَآءًۢ بِمَا كَانُوا۟ يَعْمَلُونَ"},{"id":5004,"key":"56:25","number":"٢٥","text":"لَا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا تَأْثِيمًا"},{"id":5005,"key":"56:26","number":"٢٦","text":"إِلَّا قِيلًا سَلَـٰمًا سَلَـٰمًا"},{"id":5006,"key":"56:27","number":"٢٧","text":"وَأَصْحَـٰبُ ٱلْيَمِينِ مَآ أَصْحَـٰبُ ٱلْيَمِينِ"},{"id":5007,"key":"56:28","number":"٢٨","text":"فِى سِدْرٍ مَّخْضُودٍ"},{"id":5008,"key":"56:29","number":"٢٩","text":"وَطَلْحٍ مَّنضُودٍ"},{"id":5009,"key":"56:30","number":"٣٠","text":"وَظِلٍّ مَّمْدُودٍ"},{"id":5010,"key":"56:31","number":"٣١","text":"وَمَآءٍ مَّسْكُوبٍ"},{"id":5011,"key":"56:32","number":"٣٢","text":"وَفَـٰكِهَةٍ كَثِيرَةٍ"},{"id":5012,"key":"56:33","number":"٣٣","text":"لَّا مَقْطُوعَةٍ وَلَا مَمْنُوعَةٍ"},{"id":5013,"key":"56:34","number":"٣٤","text":"وَفُرُشٍ مَّرْفُوعَةٍ"},{"id":5014,"key":"56:35","number":"٣٥","text":"إِنَّآ أَنشَأْنَـٰهُنَّ إِنشَآءً"},{"id":5015,"key":"56:36","number":"٣٦","text":"فَجَعَلْنَـٰهُنَّ أَبْكَارًا"},{"id":5016,"key":"56:37","number":"٣٧","text":"عُرُبًا أَتْرَابًا"},{"id":5017,"key":"56:38","number":"٣٨","text":"لِّأَصْحَـٰبِ ٱلْيَمِينِ"},{"id":5018,"key":"56:39","number":"٣٩","text":"ثُلَّةٌ مِّنَ ٱلْأَوَّلِينَ"},{"id":5019,"key":"56:40","number":"٤٠","text":"وَثُلَّةٌ مِّنَ ٱلْـَٔاخِرِينَ"},{"id":5020,"key":"56:41","number":"٤١","text":"وَأَصْحَـٰبُ ٱلشِّمَالِ مَآ أَصْحَـٰبُ ٱلشِّمَالِ"},{"id":5021,"key":"56:42","number":"٤٢","text":"فِى سَمُومٍ وَحَمِيمٍ"},{"id":5022,"key":"56:43","number":"٤٣","text":"وَظِلٍّ مِّن يَحْمُومٍ"},{"id":5023,"key":"56:44","number":"٤٤","text":"لَّا بَارِدٍ وَلَا كَرِيمٍ"},{"id":5024,"key":"56:45","number":"٤٥","text":"إِنَّهُمْ كَانُوا۟ قَبْلَ ذَٰلِكَ مُتْرَفِينَ"},{"id":5025,"key":"56:46","number":"٤٦","text":"وَكَانُوا۟ يُصِرُّونَ عَلَى ٱلْحِنثِ ٱلْعَظِيمِ"},{"id":5026,"key":"56:47","number":"٤٧","text":"وَكَانُوا۟ يَقُولُونَ أَئِذَا مِتْنَا وَكُنَّا تُرَابًا وَعِظَـٰمًا أَءِنَّا لَمَبْعُوثُونَ"},{"id":5027,"key":"56:48","number":"٤٨","text":"أَوَءَابَآؤُنَا ٱلْأَوَّلُونَ"},{"id":5028,"key":"56:49","number":"٤٩","text":"قُلْ إِنَّ ٱلْأَوَّلِينَ وَٱلْـَٔاخِرِينَ"},{"id":5029,"key":"56:50","number":"٥٠","text":"لَمَجْمُوعُونَ إِلَىٰ مِيقَـٰتِ يَوْمٍ مَّعْلُومٍ"},{"id":5030,"key":"56:51","number":"٥١","text":"ثُمَّ إِنَّكُمْ أَيُّهَا ٱلضَّآلُّونَ ٱلْمُكَذِّبُونَ"},{"id":5031,"key":"56:52","number":"٥٢","text":"لَـَٔاكِلُونَ مِن شَجَرٍ مِّن زَقُّومٍ"},{"id":5032,"key":"56:53","number":"٥٣","text":"فَمَالِـُٔونَ مِنْهَا ٱلْبُطُونَ"},{"id":5033,"key":"56:54","number":"٥٤","text":"فَشَـٰرِبُونَ عَلَيْهِ مِنَ ٱلْحَمِيمِ"},{"id":5034,"key":"56:55","number":"٥٥","text":"فَشَـٰرِبُونَ شُرْبَ ٱلْهِيمِ"},{"id":5035,"key":"56:56","number":"٥٦","text":"هَـٰذَا نُزُلُهُمْ يَوْمَ ٱلدِّينِ"},{"id":5036,"key":"56:57","number":"٥٧","text":"نَحْنُ خَلَقْنَـٰكُمْ فَلَوْلَا تُصَدِّقُونَ"},{"id":5037,"key":"56:58","number":"٥٨","text":"أَفَرَءَيْتُم مَّا تُمْنُونَ"},{"id":5038,"key":"56:59","number":"٥٩","text":"ءَأَنتُمْ تَخْلُقُونَهُۥٓ أَمْ نَحْنُ ٱلْخَـٰلِقُونَ"},{"id":5039,"key":"56:60","number":"٦٠","text":"نَحْنُ قَدَّرْنَا بَيْنَكُمُ ٱلْمَوْتَ وَمَا نَحْنُ بِمَسْبُوقِينَ"},{"id":5040,"key":"56:61","number":"٦١","text":"عَلَىٰٓ أَن نُّبَدِّلَ أَمْثَـٰلَكُمْ وَنُنشِئَكُمْ فِى مَا لَا تَعْلَمُونَ"},{"id":5041,"key":"56:62","number":"٦٢","text":"وَلَقَدْ عَلِمْتُمُ ٱلنَّشْأَةَ ٱلْأُولَىٰ فَلَوْلَا تَذَكَّرُونَ"},{"id":5042,"key":"56:63","number":"٦٣","text":"أَفَرَءَيْتُم مَّا تَحْرُثُونَ"},{"id":5043,"key":"56:64","number":"٦٤","text":"ءَأَنتُمْ تَزْرَعُونَهُۥٓ أَمْ نَحْنُ ٱلزَّٰرِعُونَ"},{"id":5044,"key":"56:65","number":"٦٥","text":"لَوْ نَشَآءُ لَجَعَلْنَـٰهُ حُطَـٰمًا فَظَلْتُمْ تَفَكَّهُونَ"},{"id":5045,"key":"56:66","number":"٦٦","text":"إِنَّا لَمُغْرَمُونَ"},{"id":5046,"key":"56:67","number":"٦٧","text":"بَلْ نَحْنُ مَحْرُومُونَ"},{"id":5047,"key":"56:68","number":"٦٨","text":"أَفَرَءَيْتُمُ ٱلْمَآءَ ٱلَّذِى تَشْرَبُونَ"},{"id":5048,"key":"56:69","number":"٦٩","text":"ءَأَنتُمْ أَنزَلْتُمُوهُ مِنَ ٱلْمُزْنِ أَمْ نَحْنُ ٱلْمُنزِلُونَ"},{"id":5049,"key":"56:70","number":"٧٠","text":"لَوْ نَشَآءُ جَعَلْنَـٰهُ أُجَاجًا فَلَوْلَا تَشْكُرُونَ"},{"id":5050,"key":"56:71","number":"٧١","text":"أَفَرَءَيْتُمُ ٱلنَّارَ ٱلَّتِى تُورُونَ"},{"id":5051,"key":"56:72","number":"٧٢","text":"ءَأَنتُمْ أَنشَأْتُمْ شَجَرَتَهَآ أَمْ نَحْنُ ٱلْمُنشِـُٔونَ"},{"id":5052,"key":"56:73","number":"٧٣","text":"نَحْنُ جَعَلْنَـٰهَا تَذْكِرَةً وَمَتَـٰعًا لِّلْمُقْوِينَ"},{"id":5053,"key":"56:74","number":"٧٤","text":"فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ"},{"id":5054,"key":"56:75","number":"٧٥","text":"۞ فَلَآ أُقْسِمُ بِمَوَٰقِعِ ٱلنُّجُومِ"},{"id":5055,"key":"56:76","number":"٧٦","text":"وَإِنَّهُۥ لَقَسَمٌ لَّوْ تَعْلَمُونَ عَظِيمٌ"},{"id":5056,"key":"56:77","number":"٧٧","text":"إِنَّهُۥ لَقُرْءَانٌ كَرِيمٌ"},{"id":5057,"key":"56:78","number":"٧٨","text":"فِى كِتَـٰبٍ مَّكْنُونٍ"},{"id":5058,"key":"56:79","number":"٧٩","text":"لَّا يَمَسُّهُۥٓ إِلَّا ٱلْمُطَهَّرُونَ"},{"id":5059,"key":"56:80","number":"٨٠","text":"تَنزِيلٌ مِّن رَّبِّ ٱلْعَـٰلَمِينَ"},{"id":5060,"key":"56:81","number":"٨١","text":"أَفَبِهَـٰذَا ٱلْحَدِيثِ أَنتُم مُّدْهِنُونَ"},{"id":5061,"key":"56:82","number":"٨٢","text":"وَتَجْعَلُونَ رِزْقَكُمْ أَنَّكُمْ تُكَذِّبُونَ"},{"id":5062,"key":"56:83","number":"٨٣","text":"فَلَوْلَآ إِذَا بَلَغَتِ ٱلْحُلْقُومَ"},{"id":5063,"key":"56:84","number":"٨٤","text":"وَأَنتُمْ حِينَئِذٍ تَنظُرُونَ"},{"id":5064,"key":"56:85","number":"٨٥","text":"وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنكُمْ وَلَـٰكِن لَّا تُبْصِرُونَ"},{"id":5065,"key":"56:86","number":"٨٦","text":"فَلَوْلَآ إِن كُنتُمْ غَيْرَ مَدِينِينَ"},{"id":5066,"key":"56:87","number":"٨٧","text":"تَرْجِعُونَهَآ إِن كُنتُمْ صَـٰدِقِينَ"},{"id":5067,"key":"56:88","number":"٨٨","text":"فَأَمَّآ إِن كَانَ مِنَ ٱلْمُقَرَّبِينَ"},{"id":5068,"key":"56:89","number":"٨٩","text":"فَرَوْحٌ وَرَيْحَانٌ وَجَنَّتُ نَعِيمٍ"},{"id":5069,"key":"56:90","number":"٩٠","text":"وَأَمَّآ إِن كَانَ مِنْ أَصْحَـٰبِ ٱلْيَمِينِ"},{"id":5070,"key":"56:91","number":"٩١","text":"فَسَلَـٰمٌ لَّكَ مِنْ أَصْحَـٰبِ ٱلْيَمِينِ"},{"id":5071,"key":"56:92","number":"٩٢","text":"وَأَمَّآ إِن كَانَ مِنَ ٱلْمُكَذِّبِينَ ٱلضَّآلِّينَ"},{"id":5072,"key":"56:93","number":"٩٣","text":"فَنُزُلٌ مِّنْ حَمِيمٍ"},{"id":5073,"key":"56:94","number":"٩٤","text":"وَتَصْلِيَةُ جَحِيمٍ"},{"id":5074,"key":"56:95","number":"٩٥","text":"إِنَّ هَـٰذَا لَهُوَ حَقُّ ٱلْيَقِينِ"},{"id":5075,"key":"56:96","number":"٩٦","text":"فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ"}],"8":[{"id":292,"key":"2:285","number":"٢٨٥","text":"ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ"},{"id":293,"key":"2:286","number":"٢٨٦","text":"لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ"}],"9":[{"id":6198,"key":"107:1","number":"١","text":"أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ"},{"id":6199,"key":"107:2","number":"٢","text":"فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ"},{"id":6200,"key":"107:3","number":"٣","text":"وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ"},{"id":6201,"key":"107:4","number":"٤","text":"فَوَيْلٌ لِّلْمُصَلِّينَ"},{"id":6202,"key":"107:5","number":"٥","text":"ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ"},{"id":6203,"key":"107:6","number":"٦","text":"ٱلَّذِينَ هُمْ يُرَآءُونَ"},{"id":6204,"key":"107:7","number":"٧","text":"وَيَمْنَعُونَ ٱلْمَاعُونَ"}]};
-        const GUNLUK_OKUMA_DUZENI = [1, 2, 3, 4, 5, 6, 10, 7, 9, 8];
+        const GUNLUK_OKUMA_DUZENI = [11, 12, 3, 13, 1, 2, 4, 5, 6, 10, 7, 9, 8];
         const GUNLUK_OKUMA_DUZELTMELERI = {
             1: {arapca: 'لَا إِلَٰهَ إِلَّا اللَّهُ'},
             2: {arapca: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ'},
             3: {arapca: 'اللَّهُ أَكْبَرُ'},
+            11: {arapca: 'سُبْحَانَ اللَّهِ', baslik: 'Sübhânallah'},
+            12: {arapca: 'الْحَمْدُ لِلَّهِ', baslik: 'Elhamdülillâh'},
+            13: {arapca: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', baslik: 'Kelime-i Şehadet'},
             4: {baslik: 'Mü’minûn 97–98', ayet: true, kaynak: 'https://quran.com/tr/23/97-98'},
             5: {arapca: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ وَنِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ'},
             6: {arapca: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ، يَا قَادِرُ'},
@@ -6113,6 +6152,7 @@ const irProfileStorage=IRProfiles.storage;
 
         function renderGunlukOkumaStage1() {
             const list = document.getElementById('gunlukOkumaList');
+            if (list.dataset.tesbihV !== '2') { list.innerHTML = ''; list.dataset.tesbihV = '2'; }
             if (list.childElementCount) return;
             favoriteFilter('zikirFavorites',list);
             list.innerHTML = GUNLUK_OKUMA_DUZENI.map(id => {
@@ -6126,14 +6166,18 @@ const irProfileStorage=IRProfiles.storage;
                     : KAYITLI_ZIKIRLER[id]?.kaynak ?? 'Kayıtlı ses';
                 const target = id === 8 ? 'Sabah 1 · Gece 1' : item.hedefSayi + ' tekrar';
                 const buttonClass = 'min-h-11 rounded-xl bg-emerald-700 px-3 py-2 text-sm font-bold text-white';
+                const selectedTekrar = zikirTekrarSecimleri[id] || Math.min(item.hedefSayi, item.hedefSayi >= 33 ? 33 : (item.hedefSayi >= 10 ? 10 : 1));
                 const listening = id === 8
                     ? `<button type="button" class="${buttonClass}" onclick="startGunlukOkuma(8, 'Sabah')">Sabah dinle</button>
-                       <button type="button" class="${buttonClass}" onclick="startGunlukOkuma(8, 'Gece')">Gece dinle</button>`
+                       <button type="button" class="${buttonClass}" onclick="startGunlukOkuma(8, 'Gece')">Gece dinle</button>
+                       <p class="text-sm font-semibold text-emerald-800 w-full">Ses tekrarı: Sabah 1× · Gece 1× · Dinleme okumaya sayılır</p>`
                      : `<button type="button" class="${buttonClass}" onclick="startGunlukOkuma(${id})">${KAYITLI_ZIKIRLER[id]?.tam===false?'▶ İlgili sesi dinle':'▶ Dinle'}</button>
-                        ${item.hedefSayi > 1 && KAYITLI_ZIKIRLER[id]?.tam!==false ? `<label class="text-sm text-slate-700">Ses tekrarı
-                           <select id="gunluk-okuma-tekrar-${id}" class="min-h-11 rounded-lg border border-slate-200 bg-white px-2">
-                               ${Array.from(new Set([1,3,10,33,100,item.hedefSayi])).filter(n=>n<=item.hedefSayi).map(n=>`<option value="${n}">${n}×</option>`).join('')}
-                           </select></label>` : ''}`;
+                        ${item.hedefSayi > 1 && KAYITLI_ZIKIRLER[id]?.tam!==false ? `<label class="text-sm text-slate-700 font-semibold">Ses tekrarı
+                           <select id="gunluk-okuma-tekrar-${id}" class="min-h-11 rounded-lg border border-emerald-300 bg-white px-2 font-bold" onchange="setZikirTekrar(${id}, this.value)">
+                               ${Array.from(new Set([1,3,10,33,100,item.hedefSayi,selectedTekrar])).filter(n=>n<=item.hedefSayi).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===selectedTekrar?'selected':''}>${n}×</option>`).join('')}
+                           </select></label>
+                           <span id="gunluk-okuma-tekrar-label-${id}" class="text-sm font-bold text-emerald-800">${selectedTekrar}× dinlenecek</span>
+                           <p class="text-xs text-slate-600 w-full">Her tamamlanan dinleme tekrarı okuma sayacına da eklenir.</p>` : (KAYITLI_ZIKIRLER[id]?.tam===false ? '<p class="text-xs text-slate-600 w-full">İlgili ses sayaç dışı dinlenir.</p>' : '<p class="text-sm font-semibold text-emerald-800 w-full">Ses tekrarı: 1× · Dinleme okumaya sayılır</p>')}`;
                 const text = `<p lang="ar" dir="rtl" class="text-right text-2xl leading-loose text-slate-900">${arabic}</p>
                     ${item.okunus ? `<p class="whitespace-pre-line text-sm text-slate-700"><strong>Türkçe okunuş</strong><br>${item.okunus}</p>` : ''}
                     <p class="text-sm text-slate-600"><strong>${[7,8,9].includes(id) ? 'Türkçe anlam özeti' : 'Türkçe anlam'}</strong><br>${item.anlam}</p>
@@ -7155,7 +7199,7 @@ window.addEventListener('load',()=>{ir14Add();ir14Sync()});
 
 // V15: compact fixed controls share the existing audio engine and history.
 const ir15Mini=document.createElement('div');ir15Mini.id='ir15Mini';ir15Mini.hidden=true;ir15Mini.setAttribute('role','group');ir15Mini.setAttribute('aria-label','Hızlı dinleme');
-ir15Mini.innerHTML='<button type="button" id="ir15MiniPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ir15MiniIcon" d="M8 5v14l11-7z"/></svg><span id="ir15MiniText">Başla</span></button><button type="button" id="ir15MiniStop" aria-label="Dinlemeyi tamamen durdur" title="Dinlemeyi tamamen durdur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>';
+ir15Mini.innerHTML='<button type="button" id="ir15MiniPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ir15MiniIcon" d="M8 5v14l11-7z"/></svg><span id="ir15MiniText">Başla</span></button><span id="ir15MiniRepeat" hidden aria-live="polite"></span><button type="button" id="ir15MiniStop" aria-label="Dinlemeyi tamamen durdur" title="Dinlemeyi tamamen durdur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>';
 // Mount outside the app shell to avoid transformed ancestors trapping fixed positioning.
 document.body.append(ir15Mini);document.body.append(ir13Float);
 function ir15Context(){
@@ -7173,6 +7217,21 @@ function ir15Context(){
 }
 function ir15Matches(c,r){if(!c||!r||c.tur!==r.tur)return false;if(c.tur==='quran3'){if(c.s!==r.s)return false;if(c.h){const a=ir12Current();return !r.mealMode&&!!a&&a.a===c.a;}return (r.mealMode||'ar')===ir11AudioMode&&r.ir11Scope===ir11Scope&&c.a>=r.a&&c.a<=r.b;}return c.id===r.id&&(c.tur!=='zikir'||(c.vakit||'')===(r.vakit||''));}
 function ir15Editing(){let e=document.activeElement;return !!(e&&(e.matches('textarea,input:not([type]),input[type=text],input[type=search],input[type=number],input[type=email],input[type=password],input[type=tel],input[type=url]')||e.isContentEditable));}
+function irZikirTekrarUI(){
+ const badge=v3$('ir15MiniRepeat'); if(!badge)return;
+ const o=oynatma, req=o?.istek||sonOynatma?.istek;
+ let text='';
+ if(o?.istek?.tur==='zikir'&&o.liste?.length){
+  text=`Tekrar ${o.index+1}/${o.liste.length}`;
+ }else if(req?.tur==='zikir'){
+  const planned=Number(req.tekrar)||zikirTekrarSecimleri[req.id]||1;
+  text=planned>1?`${planned}× hazır`:'1×';
+ }else if(dPage==='vird'&&dZ!==null&&dZ!==8&&KAYITLI_ZIKIRLER[dZ]?.tam!==false){
+  const n=Number(document.getElementById('gunluk-okuma-tekrar-'+dZ)?.value)||zikirTekrarSecimleri[dZ]||1;
+  text=`${n}× dinlenecek`;
+ }
+ badge.hidden=!text; badge.textContent=text;
+}
 function ir15Sync(){
  let c=ir15Context(),o=oynatma,match=!!o&&(!c||ir15Matches(c,o.istek));
  let resume=irFinalCanResume(c,o),visible=!!(c||o||resume)&&!ir15Editing();
@@ -7180,6 +7239,7 @@ function ir15Sync(){
  let playing=match&&!o.paused,paused=match&&o.paused,txt=playing?'Duraklat':(paused||resume)?'Devam et':'Başla';
  let title=match?(o.liste[o.index]?.title||c?.title||'Ses kaydı'):(resume?sonOynatma.title:(c?.title||'Ses kaydı'));
  let b=v3$('ir15MiniPlay');v3$('ir15MiniText').textContent=txt;v3$('ir15MiniIcon').setAttribute('d',playing?'M7 5h4v14H7z M14 5h4v14h-4z':'M8 5v14l11-7z');b.setAttribute('aria-label',txt+': '+title);b.title=txt+': '+title;v3$('ir15MiniStop').hidden=!o;
+ irZikirTekrarUI();
 }
 function ir15Play(){
  let c=ir15Context(),o=oynatma;
