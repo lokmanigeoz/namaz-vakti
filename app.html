@@ -3946,8 +3946,9 @@ button {
 #ir15Mini button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;border-radius:25px;border:0;padding:0 13px;line-height:1.2;background:transparent;color:white;font-size:13px;font-weight:750;white-space:nowrap}
 #ir15Mini button[hidden]{display:none!important}
 #ir15Mini #ir15MiniStop{padding:0;width:44px;color:#f6e1af;border-left:1px solid #507064;border-radius:0 25px 25px 0}
-#ir15Mini #ir15MiniRepeat{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-left:1px solid #507064;font-size:12px;font-weight:800;color:#f3e0a8;white-space:nowrap}
+#ir15Mini #ir15MiniRepeat,#ir15Mini #ir15MiniRate{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-left:1px solid #507064;font-size:12px;font-weight:800;color:#f3e0a8;white-space:nowrap;background:transparent;border-top:0;border-right:0;border-bottom:0}
 #ir15Mini #ir15MiniRepeat[hidden]{display:none!important}
+#ir15Mini #ir15MiniRate{color:#e8d39a;min-width:48px}
 #ir15Mini svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
 #ir15Mini button:focus-visible,#ir13Float:focus-visible{outline:3px solid #e5bd69;outline-offset:2px}
 #appShell.ir15-mini-visible{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
@@ -4571,16 +4572,16 @@ const irProfileStorage=IRProfiles.storage;
             { id: 11, hedefSayi: 33, zikir: "Sübhânallah", okunus: "Sübhânallah", anlam: "Allah'ı her türlü eksiklikten tenzih ederim.", aciklama: "33 Kere SÜBHÂNALLAH" },
             { id: 12, hedefSayi: 33, zikir: "Elhamdülillâh", okunus: "Elhamdülillâh", anlam: "Hamd Allah'adır.", aciklama: "33 Kere ELHAMDÜLİLLÂH" },
             { id: 3, hedefSayi: 33, zikir: "Allâhü Ekber", okunus: "Allâhü Ekber", anlam: "Allah en büyüktür.", aciklama: "33 Kere ALLAHU EKBER" },
-            { id: 13, hedefSayi: 33, zikir: "Kelime-i Şehadet", okunus: "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh", anlam: "Şahitlik ederim ki Allah'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed O'nun kulu ve peygamberidir.", aciklama: "33 Kere KELİME-İ ŞEHADET" },
+            { id: 13, hedefSayi: 33, zikir: "Kelime-i Şehadet", okunus: "Ettehiyyâtü lillâhi vessalevâtü vettayyibât. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.", anlam: "Bütün tahiyyat, salât ve temiz ameller Allah'adır. Ey Peygamber, Allah'ın selamı, rahmeti ve bereketi üzerine olsun. Selam bizim ve salih kullar üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur; Muhammed O'nun kulu ve peygamberidir.", aciklama: "33 Kere KELİME-İ ŞEHADET (TEŞEHHÜD)" },
             { id: 1, hedefSayi: 700, zikir: "Lâ ilâhe illallâh", okunus: "Lâ ilâhe illallâh", anlam: "Allah'tan başka hiçbir ilah yoktur.", aciklama: "700 Kere LA İLAHE İLLALLAH" },
-            { id: 2, hedefSayi: 700, zikir: "Estağfirullâhel-Azîm", okunus: "Estağfirullâhel-Azîm", anlam: "Yüce Allah'tan bağışlanma dilerim.", aciklama: "700 Kere ESTAĞFİRULLAH EL AZİM" },
+            { id: 2, hedefSayi: 700, zikir: "Estağfirullâhel-azîm", okunus: "Estağfirullâhel-azîmel-lezî lâ ilâhe illâ hüvel-hayyul-kayyûmu ve etûbü ileyh", anlam: "Kendisinden başka ilah olmayan, diri ve kayyûm olan yüce Allah'tan bağışlanma diler ve O'na tövbe ederim.", aciklama: "700 Kere ESTAĞFİRULLAH EL AZİM" },
             { id: 4, hedefSayi: 100, zikir: "Ve kul Rabbi eûzü bike min hemezâtiş-şeyâtîn ve eûzü bike Rabbi en yahdurûn", okunus: "Ve kul Rabbi eûzü bike min hemezâtiş-şeyâtîn ve eûzü bike Rabbi en yahdurûn", anlam: "De ki: 'Rabbim! Şeytanların vesveselerinden sana sığınırım. Rabbim! Yanımda bulunmalarından da sana sığınırım.' (Mü'minûn, 97-98)", aciklama: "100 Kere VE KUL RABBİ EUZÜ BİKE MİN HEMEZATİŞ'ŞEYATİN VE EUZÜ BİKE RABBİ EN YAHDURÛN" },
             { id: 5, hedefSayi: 100, zikir: "Hasbünallâhü ve ni'mel vekîl ve ni'mel mevlâ ve ni'men nasîr", okunus: "Hasbünallâhü ve ni'mel vekîl ve ni'mel mevlâ ve ni'men nasîr", anlam: "Allah bize yeter, O ne güzel vekildir. O ne güzel dost ve ne güzel yardımcıdır.", aciklama: "100 Kere HASBUNALLAHÜ VE NİMEL VEKİL VE NİMEL MEVLÂ VE NİMEN NASİR" },
             { id: 6, hedefSayi: 100, zikir: "İyyâke na'büdü ve iyyâke nesta'în, Yâ Kâdir", okunus: "İyyâke na'büdü ve iyyâke nesta'în, Yâ Kâdir", anlam: "Ancak sana kulluk eder, ancak senden yardım dileriz. Ey her şeye gücü yeten Kâdir olan Allah'ım!", aciklama: "100 Kere İYYAKE NA'BUDÛ VE İYYAKE NESTAÎN, YA KADİR" },
             { id: 7, hedefSayi: 1, zikir: "Vâkıa Suresi (96 ayet)", okunus: "Vâkıa Suresi tam metin ve kayıtlı tilavet olarak okunur.", anlam: "Vâkıa Suresi (1 Kere)", aciklama: "1 Kere VAKİA SÛRESİ" },
             { id: 8, hedefSayi: 2, zikir: "Âmener-Rasûlü (Bakara 285–286)", okunus: "Bakara Suresi 285 ve 286. ayetler tam metin ve kayıtlı tilavet olarak okunur.", anlam: "Sabah bir kez, gece bir kez okunacak şekilde toplam 2 kez.", aciklama: "Sabah ve Gece ÂMENERRASULÛ" },
             { id: 9, hedefSayi: 1, zikir: "Mâûn Suresi (7 ayet)", okunus: "Mâûn Suresi tam metin ve kayıtlı tilavet olarak okunur.", anlam: "Mâûn Suresi (1 Kere)", aciklama: "1 Kere MAUN SÛRESİ" },
-            { id: 10, hedefSayi: 100, zikir: "Salavat-ı Şerife", okunus: "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed", anlam: "Peygamber Efendimiz'e (s.a.v.) salât ve selâm olsun.", aciklama: "100 Kere SALAVAT" }
+            { id: 10, hedefSayi: 100, zikir: "Salavat-ı Şerife", okunus: "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd. Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.", anlam: "Allah'ım! Muhammed'e ve âline, İbrahim'e ve âline salât ettiğin gibi salât eyle. Şüphesiz Sen övülmeye layık ve yücesin. Allah'ım! Muhammed'e ve âline, İbrahim'e ve âline bereket verdiğin gibi bereket ver. Şüphesiz Sen övülmeye layık ve yücesin.", aciklama: "100 Kere SALAVAT" }
         ];
 
         // ═══════════════════════════════════════════════════
@@ -4696,16 +4697,21 @@ const irProfileStorage=IRProfiles.storage;
             8: { baslik: "Bakara Suresi 285–286", ayetler: ["2:285", "2:286"], tekrar: 2 },
             9: { baslik: "Mâûn Suresi • 7 ayet", sure: 107, tekrar: 1 }
         };
+        const ADHKAR_CDN = 'https://cdn.jsdelivr.net/gh/Alsarmad/Adhkar-json@main/audio/';
         const KAYITLI_ZIKIRLER = {
-            1: { urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1F_LA_ILLAH_ILA_ALLAH.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
-            2: { urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/astarghfirullah_1.mp3'], kaynak: 'The Islamic Bulletin • Gerçek istiğfar kaydı', tam: false, not: 'Bu kayıtta kısa “Estağfirullah” okunur; “el-Azîm” bölümü bulunmayabilir.' },
+            1: { urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1F_LA_ILLAH_ILA_ALLAH.mp3', 'https://islamicbulletin.org/wp-content/uploads/2019/09/1la_illaha_illallah.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
+            // Metin: Estağfirullâhel-azîm… — Adhkar 250 birebir bu lafza uyar.
+            2: { urls: [ADHKAR_CDN+'250.mp3', ADHKAR_CDN+'96.mp3', 'https://islamicbulletin.org/wp-content/uploads/2019/09/astarghfirullah_1.mp3', 'https://islamicbulletin.org/wp-content/uploads/2019/09/8A_ASTAFER_ALLAH.mp3'], kaynak: 'Hisnul Muslim / Adhkar • Gerçek istiğfar kaydı', tam: true },
             3: { urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1G_ALLAH_AKBAR.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
-            5: { urls: ['https://everyayah.com/data/Alafasy_128kbps/003173.mp3', 'https://everyayah.com/data/Alafasy_128kbps/008040.mp3'], kaynak: 'Mishary Alafasy • İlgili Kur’an ayetleri', tam: false, not: 'Bu kayıtta 3:173 ve 8:40 ayetlerinin tamamı okunur; ekrandaki zikirle bire bir aynı kayıt değildir.' },
-            6: { urls: ['https://everyayah.com/data/Alafasy_128kbps/001005.mp3'], kaynak: 'Mishary Alafasy • Fâtiha 5. ayet', tam: false, not: '“İyyâke na‘büdü ve iyyâke nesta‘în” okunur; “Yâ Kâdir” bu kayıtta bulunmaz.' },
-            10:{ urls: ['https://www.hisnmuslim.com/audio/ar/53.mp3'], kaynak: 'Hisnul Muslim • Gerçek salavat kaydı', tam: false, not: 'Kaydedilen salavat, ekrandaki kısa salavattan daha uzun ve farklı lafızlıdır.' },
-            11:{ urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1D_SUBHAN_ALLAH.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
-            12:{ urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1E_ALHAMDULILAH.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
-            13:{ urls: ['https://islampamphlets.albyan.org/wp-content/uploads/2026/06/shahada.mp3'], kaynak: 'Islamic Pamphlets • Kelime-i Şehadet kaydı', tam: true }
+            // Hasbünallâh formülü 3:173 + 8:40 ayetlerinden gelir; 5 okuyucu zinciri ayetKayitlari ile kurulur.
+            5: { urls: [], kaynak: 'Kur’an tilaveti · 3:173 ve 8:40 · 5 okuyucu', tam: true },
+            6: { urls: [], kaynak: 'Mishary Alafasy öncelikli · Fâtiha 5', tam: false, not: '“İyyâke na‘büdü ve iyyâke nesta‘în” okunur; “Yâ Kâdir” bu kayıtta bulunmaz. Kendi tek-tekrar kaydını ekleyebilirsin.' },
+            // İbrâhîmiyye salavatı — ekran metni bu kayda göre hizalandı.
+            10:{ urls: [ADHKAR_CDN+'53.mp3', ADHKAR_CDN+'54.mp3', 'https://www.hisnmuslim.com/audio/ar/53.mp3'], kaynak: 'Hisnul Muslim / Adhkar • Salavat kaydı', tam: true },
+            11:{ urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1D_SUBHAN_ALLAH.mp3', ADHKAR_CDN+'254.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
+            12:{ urls: ['https://islamicbulletin.org/wp-content/uploads/2019/09/1E_ALHAMDULILAH.mp3', ADHKAR_CDN+'254.mp3'], kaynak: 'The Islamic Bulletin • Gerçek zikir kaydı', tam: true },
+            // Teşehhüd kaydı Kelime-i Şehadet’i içerir; ekran metni buna göre hizalandı.
+            13:{ urls: [ADHKAR_CDN+'52.mp3', 'https://www.hisnmuslim.com/audio/ar/23.mp3', 'https://halalfoodguide.islamcan.com/salat/duas/tashahud.mp3'], kaynak: 'Hisnul Muslim / Adhkar • Teşehhüd (Kelime-i Şehadet) kaydı', tam: true }
         };
         // Namazda okunan dua ve tesbihatlar için doğrudan gerçek insan sesi kayıtları.
         // Kaynak: IslamCan "What to recite while praying"; sesler sunucuya bağlıdır.
@@ -4733,7 +4739,7 @@ const irProfileStorage=IRProfiles.storage;
             elhamdulillah: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1E_ALHAMDULILAH.mp3',
             allahuekber: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1G_ALLAH_AKBAR.mp3',
             lailah: 'https://islamicbulletin.org/wp-content/uploads/2019/09/1F_LA_ILLAH_ILA_ALLAH.mp3',
-            sehadet: 'https://islampamphlets.albyan.org/wp-content/uploads/2026/06/shahada.mp3'
+            sehadet: 'https://cdn.jsdelivr.net/gh/Alsarmad/Adhkar-json@main/audio/52.mp3'
         };
         const zikirTekrarSecimleri = {}; // Otomatik çalma varsayılanı: bir kere.
         const VIRD_AUDIO_CDN = "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy";
@@ -4763,6 +4769,7 @@ const irProfileStorage=IRProfiles.storage;
             syncSpeedControls();
             try { irProfileStorage.setItem('islami_rehber_playback_speed', String(sesHizi)); } catch(e) {}
             tekKayitMotoru.playbackRate = sesHizi;
+            try { irZikirTekrarUI(); } catch(_) {}
         }
         function cycleSpeechRate() {
             const index = TUM_HIZLAR.indexOf(sesHizi);
@@ -4818,25 +4825,35 @@ const irProfileStorage=IRProfiles.storage;
         let oynatma = null;
         let sonOynatma = null;
 
+        // Öncelik: 1 Alafasy → 2 Muaiqly → 3 Abdülbasit → 4 Minşâvî → 5 Sudeys.
+        // Her okuyucuda CDN + everyayah + (sure için) mp3quran yedekleri denenir.
         const OKUYUCULAR = [
-          ['Mishary Alafasy','ar.alafasy','Alafasy_128kbps',128],
-          ['Maher Al Muaiqly','ar.mahermuaiqly','MaherAlMuaiqly128kbps',128],
-          ['Abdülbasit Abdüssamed','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps',192],
-          ['Muhammed el-Minshawi','ar.minshawi','Minshawy_Murattal_128kbps',128],
-          ['Abdurrahman es-Sudais','ar.sudais','Abdurrahmaan_As-Sudais_192kbps',192]
+          ['Mishary Alafasy','ar.alafasy','Alafasy_128kbps',128,'https://server8.mp3quran.net/afs'],
+          ['Maher Al Muaiqly','ar.mahermuaiqly','MaherAlMuaiqly128kbps',128,'https://server12.mp3quran.net/maher'],
+          ['Abdülbasit Abdüssamed','ar.abdulbasitmurattal','Abdul_Basit_Murattal_192kbps',64,'https://server7.mp3quran.net/basit'],
+          ['Muhammed Sıddık el-Minşâvî','ar.minshawi','Minshawy_Murattal_128kbps',128,'https://server10.mp3quran.net/minsh'],
+          ['Abdurrahman es-Sudeys','ar.abdurrahmaansudais','Abdurrahmaan_As-Sudais_192kbps',64,'https://server11.mp3quran.net/sds']
         ];
         function sureKayitlari(sure) {
-            return [OKUYUCULAR.flatMap(([ad,edition,slug,rate],i) => {
+            const pad = String(sure).padStart(3,'0');
+            return [OKUYUCULAR.flatMap(([,edition,,rate,mp3q]) => {
                 const urls = [`https://cdn.islamic.network/quran/audio-surah/${rate}/${edition}/${sure}.mp3`];
-                if(i===0) urls.push(`https://server8.mp3quran.net/afs/${String(sure).padStart(3,'0')}.mp3`);
+                if (rate !== 128) urls.push(`https://cdn.islamic.network/quran/audio-surah/128/${edition}/${sure}.mp3`);
+                if (mp3q) urls.push(`${mp3q}/${pad}.mp3`);
                 return urls;
             })];
         }
         function ayetKayitlari(anahtar, numara) {
             const dosya = anahtar.split(':').map(part => part.padStart(3,'0')).join('');
-            return OKUYUCULAR.flatMap(([ad,edition,slug,rate]) => [
-              ...(numara ? [`https://cdn.islamic.network/quran/audio/${rate}/${edition}/${numara}.mp3`] : []),
-              `https://everyayah.com/data/${slug}/${dosya}.mp3`]);
+            return OKUYUCULAR.flatMap(([,edition,slug,rate]) => {
+                const urls = [];
+                if (numara) {
+                    urls.push(`https://cdn.islamic.network/quran/audio/${rate}/${edition}/${numara}.mp3`);
+                    if (rate !== 128) urls.push(`https://cdn.islamic.network/quran/audio/128/${edition}/${numara}.mp3`);
+                }
+                urls.push(`https://everyayah.com/data/${slug}/${dosya}.mp3`);
+                return urls;
+            });
         }
         // Alternatifler aynı okuma bölümüne aittir; ayrı bölümler sırayla oynatılır.
         // Kaynak sayfaları: https://www.alislam.org/articles/online-salat-guide/
@@ -4854,10 +4871,13 @@ const irProfileStorage=IRProfiles.storage;
         }
         function zikirKayitParcalari(id,kayit) {
             if (typeof v33Local !== "undefined" && v33Local[id]) return [[v33Local[id]]];
-            if(id===2) return [[...kayit.urls,'https://islamicbulletin.org/wp-content/uploads/2019/09/8A_ASTAFER_ALLAH.mp3']];
-            if(id===5) return [ayetKayitlari('3:173'),ayetKayitlari('8:40')];
+            if(id===5){
+                const g=(s,a)=>(typeof v3Counts!=='undefined'?v3Counts.slice(0,s-1).reduce((x,y)=>x+y,0):0)+a;
+                return [ayetKayitlari('3:173',g(3,173)),ayetKayitlari('8:40',g(8,40))];
+            }
             if(id===6) return [ayetKayitlari('1:5',5)];
-            return kayit?.urls.map(url=>[url])||[];
+            const urls = (kayit?.urls || []).filter(Boolean);
+            return urls.length ? [urls] : [];
         }
         function kaynakAdi(url, varsayilan) {
             if(url.startsWith("ir-local:"))return "Kullanıcının eklediği ses kaydı";
@@ -4865,8 +4885,15 @@ const irProfileStorage=IRProfiles.storage;
             if(url.includes('files.alislam.cloud/'))return 'Al Islam · namaz kaydı (Ahmediye arşivi)';
             if(url.includes('akuislam.com/'))return 'Aku Islam · namaz kaydı';
             if(url.includes('islamcan.com/'))return 'IslamCan · namaz kaydı';
+            if(url.includes('hisnmuslim.com')||url.includes('Adhkar-json')) return 'Hisnul Muslim / Adhkar · gerçek insan sesi';
+            if(url.includes('islamicbulletin.org')) return 'The Islamic Bulletin · gerçek zikir kaydı';
+            if(url.includes('mp3quran.net/afs')||url.includes('/afs/')) return 'Mishary Alafasy · Kur’an tilaveti';
+            if(url.includes('mp3quran.net/maher')) return 'Maher Al Muaiqly · Kur’an tilaveti';
+            if(url.includes('mp3quran.net/basit')) return 'Abdülbasit Abdüssamed · Kur’an tilaveti';
+            if(url.includes('mp3quran.net/minsh')) return 'Muhammed Sıddık el-Minşâvî · Kur’an tilaveti';
+            if(url.includes('mp3quran.net/sds')) return 'Abdurrahman es-Sudeys · Kur’an tilaveti';
             const r=OKUYUCULAR.find(r=>url.includes('/'+r[1]+'/')||url.includes('/'+r[2]+'/'));
-            return r ? r[0]+' · Kur’an tilaveti' : url.includes('/afs/') ? 'Mishary Alafasy · Kur’an tilaveti' : varsayilan || 'Kayıtlı ses';
+            return r ? r[0]+' · Kur’an tilaveti' : varsayilan || 'Kayıtlı ses';
         }
 
         function oynatmaListesiV7(istek) {
@@ -6125,13 +6152,13 @@ const irProfileStorage=IRProfiles.storage;
         const GUNLUK_OKUMA_DUZENI = [11, 12, 3, 13, 1, 2, 4, 5, 6, 10, 7, 9, 8];
         const GUNLUK_OKUMA_DUZELTMELERI = {
             1: {arapca: 'لَا إِلَٰهَ إِلَّا اللَّهُ'},
-            2: {arapca: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ'},
+            2: {arapca: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', baslik: 'Estağfirullâhel-azîm'},
             3: {arapca: 'اللَّهُ أَكْبَرُ'},
             11: {arapca: 'سُبْحَانَ اللَّهِ', baslik: 'Sübhânallah'},
             12: {arapca: 'الْحَمْدُ لِلَّهِ', baslik: 'Elhamdülillâh'},
-            13: {arapca: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', baslik: 'Kelime-i Şehadet'},
+            13: {arapca: 'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', baslik: 'Kelime-i Şehadet'},
             4: {baslik: 'Mü’minûn 97–98', ayet: true, kaynak: 'https://quran.com/tr/23/97-98'},
-            5: {arapca: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ وَنِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ'},
+            5: {arapca: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ ۝ وَنِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ', baslik: "Hasbünallâhü ve ni'mel vekîl"},
             6: {arapca: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ، يَا قَادِرُ'},
             7: {sure: 56, kaynak: 'https://quran.com/tr/vakia',
                 okunus: '', anlam: 'Sûre, kıyameti, insanların üç gruba ayrılmasını ve Allah’ın yaratma kudretini anlatır.'},
@@ -6141,8 +6168,8 @@ const irProfileStorage=IRProfiles.storage;
             9: {sure: 107, kaynak: 'https://quran.com/tr/maun',
                 okunus: 'Eraeytellezî yükezzibü bid-dîn. Fezâlikellezî yedu‘‘ul-yetîm. Ve lâ yehuddu alâ ta‘âmil-miskîn. Feveylün lil-musallîn. Ellezîne hüm an salâtihim sâhûn. Ellezîne hüm yürâûn. Ve yemne‘ûnel-mâ‘ûn.',
                 anlam: 'Sûre, yetimi itip kakanları, yoksulu doyurmaya teşvik etmeyenleri, namazlarını önemsemeyip gösteriş yapanları ve yardımı esirgeyenleri uyarır.'},
-            10: {arapca: 'اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ وَعَلَىٰ آلِ سَيِّدِنَا مُحَمَّدٍ',
-                anlam: 'Allah’ım, Efendimiz Muhammed’e ve ailesine salât eyle.'}
+            10: {arapca: 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
+                anlam: 'Allah’ım! Muhammed’e ve âline, İbrahim’e ve âline salât ettiğin gibi salât eyle; bereket verdiğin gibi bereket ver. Şüphesiz Sen övülmeye layıksın, yücesin.'}
         };
 
         function getGunlukOkuma(id) {
@@ -6152,7 +6179,7 @@ const irProfileStorage=IRProfiles.storage;
 
         function renderGunlukOkumaStage1() {
             const list = document.getElementById('gunlukOkumaList');
-            if (list.dataset.tesbihV !== '2') { list.innerHTML = ''; list.dataset.tesbihV = '2'; }
+            if (list.dataset.tesbihV !== '3') { list.innerHTML = ''; list.dataset.tesbihV = '3'; }
             if (list.childElementCount) return;
             favoriteFilter('zikirFavorites',list);
             list.innerHTML = GUNLUK_OKUMA_DUZENI.map(id => {
@@ -6189,7 +6216,7 @@ const irProfileStorage=IRProfiles.storage;
                     </div>
                     <details class="mobile-reading"><summary>Metin ve anlam</summary><div class="space-y-3 pt-3">${text}</div></details>
                     <div class="flex flex-wrap items-center gap-2">${listening}</div>
-                     <p class="text-xs text-slate-600">${audioLabel}</p>${KAYITLI_ZIKIRLER[id]?.tam===false?`<p class="v33-status" title="${KAYITLI_ZIKIRLER[id].not}">İlgili ses · Sayaç dışı</p>`:''}${[5,10].includes(id)?v33AudioOptions(id):''}
+                     <p class="text-xs text-slate-600">${audioLabel}</p>${KAYITLI_ZIKIRLER[id]?.tam===false?`<p class="v33-status" title="${KAYITLI_ZIKIRLER[id].not||''}">İlgili ses · Sayaç dışı</p>`:''}${[2,5,6,10,13].includes(id)?v33AudioOptions(id):''}
                     ${zikirIlerlemeKontrolleri(id)}
                 </article>`;
             }).join('');
@@ -6716,8 +6743,9 @@ window.addEventListener('error',e=>{if(e.message)v3Log('JavaScript',e.message)})
 ;
 
 const v33Local=Object.create(null);
-const v33Original={5:{...KAYITLI_ZIKIRLER[5]},10:{...KAYITLI_ZIKIRLER[10]}};
-const v33Links={5:'https://www.youtube.com/watch?v=QjsIx59Ea00',10:'https://www.youtube.com/watch?v=wawf0Gbu4PE'};
+const v33UploadIds=[2,5,6,10,13];
+const v33Original=Object.fromEntries(v33UploadIds.map(id=>[id,{...KAYITLI_ZIKIRLER[id]}]));
+const v33Links={2:'https://www.hisnmuslim.com/',5:'https://quran.com/tr/3/173',6:'https://quran.com/tr/1/5',10:'https://www.hisnmuslim.com/',13:'https://www.hisnmuslim.com/'};
 function v33AudioOptions(id){return `<details class="v33-audio-options"><summary>${v33Local[id]?'Kendi ses kaydın · Değiştir':'Alternatif ses / kayıt ekle'}</summary><a href="${v33Links[id]}" target="_blank" rel="noopener noreferrer">Alternatif kaynağı aç ↗</a><p>Bağlantı ayrı açılır; tekrar sayılmaz. Sayım için metnin tamamını yalnızca bir kez okuyan gerçek ses dosyanı seç.</p><label for="v33-file-${id}">Tek tekrarlık ses dosyası</label><input id="v33-file-${id}" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" onchange="v33SelectAudio(${id},this)">${v33Local[id]?`<button type="button" onclick="v33RemoveAudio(${id})">Kendi kaydımı kaldır</button>`:''}</details>`;}
 function v33DB(){return new Promise((resolve,reject)=>{try{const req=indexedDB.open('ir-v33-personal-audio-'+IRProfiles.mediaId(),1);req.onupgradeneeded=()=>req.result.createObjectStore('files');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Depolama engellendi'));}catch(e){reject(e)}})}
 async function v33Store(id,blob,op){const db=await v33DB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('files',op==='get'?'readonly':'readwrite'),st=tx.objectStore('files'),r=op==='get'?st.get(id):op==='delete'?st.delete(id):st.put(blob,id);tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close()}}
@@ -6725,7 +6753,7 @@ function v33SetAudio(id,file){if(v33Local[id])URL.revokeObjectURL(v33Local[id]);
 function v33Refresh(){const list=document.getElementById('gunlukOkumaList');if(list&&list.childElementCount){list.innerHTML='';renderGunlukOkuma();guncelleZikirGorunumu();}}
 async function v33SelectAudio(id,input){const f=input.files?.[0];if(!f)return;if(f.size>20*1024*1024){alert('En fazla 20 MB boyutunda tek tekrar kaydı seç.');input.value='';return;}if(!confirm('Bu dosyada ekrandaki zikir metni gerçek bir okuyucu tarafından eksiksiz ve yalnızca bir kez okunuyor mu? Onaylarsan her tamamlanan oynatma bir tekrar sayılacak.')){input.value='';return;}try{const probe=new Audio(),u=URL.createObjectURL(f);try{await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(new Error('Ses açılamadı')),6000);probe.onloadedmetadata=()=>{clearTimeout(t);Number.isFinite(probe.duration)&&probe.duration>0?resolve():reject(new Error('Geçersiz ses'))};probe.onerror=()=>{clearTimeout(t);reject(new Error('Geçersiz ses'))};probe.src=u;});}finally{probe.removeAttribute('src');probe.load();URL.revokeObjectURL(u)}if(oynatma?.istek?.tur==='zikir'&&oynatma.istek.id===id)stopSpeech();let saved=true;try{await v33Store(id,f,'put')}catch(e){saved=false;}v33SetAudio(id,f);v33Refresh();if(!saved)alert('Ses bu oturumda kullanılabilir; tarayıcı kalıcı saklamaya izin vermedi.');}catch(e){alert('Bu ses dosyası açılamadı. MP3 veya M4A dosyası seç.');input.value='';}}
 async function v33RemoveAudio(id){if(!confirm('Eklediğin ses kaydı kaldırılsın mı?'))return;if(oynatma?.istek?.tur==='zikir'&&oynatma.istek.id===id)stopSpeech();try{await v33Store(id,null,'delete')}catch(e){alert('Kalıcı kayıt silinemedi; mevcut oturumda kaldırılıyor.')}v33SetAudio(id,null);v33Refresh();}
-(async()=>{for(const id of [5,10])try{const f=await v33Store(id,null,'get');if(f instanceof Blob)v33SetAudio(id,f)}catch(e){}v33Refresh()})();
+(async()=>{for(const id of v33UploadIds)try{const f=await v33Store(id,null,'get');if(f instanceof Blob)v33SetAudio(id,f)}catch(e){}v33Refresh()})();
 
 ;
 'use strict';
@@ -7199,7 +7227,7 @@ window.addEventListener('load',()=>{ir14Add();ir14Sync()});
 
 // V15: compact fixed controls share the existing audio engine and history.
 const ir15Mini=document.createElement('div');ir15Mini.id='ir15Mini';ir15Mini.hidden=true;ir15Mini.setAttribute('role','group');ir15Mini.setAttribute('aria-label','Hızlı dinleme');
-ir15Mini.innerHTML='<button type="button" id="ir15MiniPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ir15MiniIcon" d="M8 5v14l11-7z"/></svg><span id="ir15MiniText">Başla</span></button><span id="ir15MiniRepeat" hidden aria-live="polite"></span><button type="button" id="ir15MiniStop" aria-label="Dinlemeyi tamamen durdur" title="Dinlemeyi tamamen durdur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>';
+ir15Mini.innerHTML='<button type="button" id="ir15MiniPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ir15MiniIcon" d="M8 5v14l11-7z"/></svg><span id="ir15MiniText">Başla</span></button><span id="ir15MiniRepeat" hidden aria-live="polite"></span><button type="button" id="ir15MiniRate" aria-label="Ses hızını değiştir" title="Ses hızı">1,0×</button><button type="button" id="ir15MiniStop" aria-label="Dinlemeyi tamamen durdur" title="Dinlemeyi tamamen durdur" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>';
 // Mount outside the app shell to avoid transformed ancestors trapping fixed positioning.
 document.body.append(ir15Mini);document.body.append(ir13Float);
 function ir15Context(){
@@ -7231,6 +7259,8 @@ function irZikirTekrarUI(){
   text=`${n}× dinlenecek`;
  }
  badge.hidden=!text; badge.textContent=text;
+ const rateBtn=v3$('ir15MiniRate');
+ if(rateBtn){const label=String(sesHizi).replace('.',',')+'×';if(rateBtn.textContent!==label)rateBtn.textContent=label;}
 }
 function ir15Sync(){
  let c=ir15Context(),o=oynatma,match=!!o&&(!c||ir15Matches(c,o.istek));
@@ -7241,6 +7271,7 @@ function ir15Sync(){
  let b=v3$('ir15MiniPlay');v3$('ir15MiniText').textContent=txt;v3$('ir15MiniIcon').setAttribute('d',playing?'M7 5h4v14H7z M14 5h4v14h-4z':'M8 5v14l11-7z');b.setAttribute('aria-label',txt+': '+title);b.title=txt+': '+title;v3$('ir15MiniStop').hidden=!o;
  irZikirTekrarUI();
 }
+v3$('ir15MiniRate').onclick=()=>{cycleSpeechRate();irZikirTekrarUI();};
 function ir15Play(){
  let c=ir15Context(),o=oynatma;
  if(o&&(!c||ir15Matches(c,o.istek))){toggleGlobalAudioPlay();ir15Sync();return;}
